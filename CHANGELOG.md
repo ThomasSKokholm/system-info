@@ -1,27 +1,27 @@
 # 📋 Changelog
 
-Alle relevanten Änderungen und Releases des Projekts.
-
----
+All relevant changes and releases of the project.
+... ---
 
 # 📅 Changelog – system-info
 
 ## [v1.5] - 2024-03-23
 
-### ✨ Neu hinzugefügt
-- Unterstützung für Proxmox-spezifische Systeminformationen
-- Erweiterte RAID- und ZFS-Pool Status-Anzeige
-- Übersichtliche Festplatteninformationen mit SMART-Status
-- Hardware-Informationen (CPU, RAM, Netzwerk)
-- Installationsskript zur automatischen Abhängigkeitsprüfung und Installation fehlender Pakete (optimiert für Debian-basierte Systeme)
+### ✨ New Additions
+- Support for Proxmox-specific system information
+- Enhanced RAID and ZFS pool status display
+- Clear disk information with SMART status
+- Hardware information (CPU, RAM, network)
 
-### 🛠️ Verbesserungen
-- Versionsnummer jetzt zentral über Variable verwaltet
-- Direkte Installation mit `wget`-Einzeiler möglich
-- README umfassend überarbeitet und aktualisiert
+- Installation script for automatic dependency checking and installation of missing packages (optimized for Debian-based systems)
 
-### 🔧 Bugfixes
-- Korrekte Handhabung der Option `--nocolor`
-- Fehlerbehebung bei der SMART-Status-Erkennung
+### 🛠️ Improvements
+- Version number now managed centrally via a variable
+- Direct installation possible with a one-liner `wget`
+- README completely revised and updated
+
+### 🔧 Bug Fixes
+- Correct handling of the `--nocolor` option
+- Fixed an issue with SMART status detection
 
 ## [v1.0] – Initial Release – 2025-03-23

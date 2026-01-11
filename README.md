@@ -1,47 +1,47 @@
-# 🔧 system-info – Umfassendes Systemdiagnose-Tool für Linux
+# 🔧 system-info – Comprehensive system diagnostics tool for Linux
 
-**system-info** ist ein leistungsfähiges Bash-Skript, das detaillierte Informationen speziell zu Proxmox-Hosts sowie Festplatten-, RAID-Status und allgemeine Hardware-Infos übersichtlich darstellt.
+**system-info** is a powerful Bash script that clearly displays detailed information specifically about Proxmox hosts, as well as hard drive, RAID status and general hardware information.
 
 ---
 
-## 🚀 Schnellstart
+## 🚀 Quick Start
 
-**Installation auf Debian/Ubuntu** (kopiere diesen Befehl direkt ins Terminal):
+**Installation on Debian/Ubuntu** (copy this command directly into the terminal):
 
 ```bash
 wget -qO /tmp/install-system-info.sh https://raw.githubusercontent.com/gkochAT/system-info/main/install-system-info.sh && bash /tmp/install-system-info.sh
 ```
 
-Dieser Befehl lädt das Installationsskript herunter und führt es direkt aus.
+This command downloads the installation script and executes it directly.
 
 ---
 
-## 📖 Beschreibung
+## 📖 Description
 
-Das **system-info** Tool gibt dir folgende umfassende Informationen zu deinem System aus:
+The **system-info** tool provides you with the following comprehensive information about your system:
 
-- 🖥️ Betriebssystem (OS) und Kernel-Version
-- ⏱️ Hostname und Betriebszeit (Uptime)
-- 🖧 Netzwerk-Interfaces mit IPv4-Adressen
-- 🔍 Hardware-Typ (virtuell oder physisch)
-- 📟 CPU-Typ, Anzahl Kerne und Threads
-- 💾 Arbeitsspeicher (RAM), inkl. Moduldaten
-- 📀 Festplatteninformationen und SMART-Status
-- 🗃️ RAID-Konfiguration (mdadm)
-- 🗂️ ZFS-Pool-Status
+- 🖥️ Operating system (OS) and kernel version
+- ⏱️ Hostname and uptime
+- 🖧 Network interfaces with IPv4 addresses
+- 🔍 Hardware type (virtual or physical)
+- 📟 CPU type, number of cores and threads
+- 💾 RAM, including module data
+- 📀 Hard drive information and SMART status
+- 🗃️ RAID configuration (mdadm)
+- 🗂️ ZFS pool status
 
 ---
 
-## 🛠️ Verfügbare Parameter
+## 🛠️ Available parameters
 
-| Option         | Beschreibung                           |
+| Option         | Description                            |
 |----------------|----------------------------------------|
-| `--version`    | Version des Skripts anzeigen           |
-| `--uninstall`  | Skript entfernen                       |
-| `--nocolor`    | Ausgabe ohne Farbcodierung anzeigen    |
-| `--help`       | Hilfe und Übersicht der Optionen       |
+| `--version`    | Show script version                    |
+| `--uninstall`  | Remove script                          |
+| `--nocolor`    | Display output without color coding    |
+| `--help`       | Help and overview of options           |
 
-**Beispiele:**
+**Examples:**
 
 ```bash
 system-info --version
@@ -52,23 +52,23 @@ system-info --uninstall
 
 ---
 
-## 📥 Manuelle Installation
+## 📥 Manual installation
 
-Alternativ kannst du **system-info** auch manuell installieren:
+Alternatively, you can also install **system-info** manually:
 
-### 1. Installationsskript herunterladen
+### 1. Download installation script
 
 ```bash
 wget -qO /tmp/install-system-info.sh https://raw.githubusercontent.com/gkochAT/system-info/main/install-system-info.sh
 ```
 
-### 2. Installationsskript ausführbar machen
+### 2. Make the installation script executable
 
 ```bash
 chmod +x /tmp/install-system-info.sh
 ```
 
-### 3. Installation starten
+### 3. Start installation
 
 ```bash
 sudo bash /tmp/install-system-info.sh
@@ -76,40 +76,40 @@ sudo bash /tmp/install-system-info.sh
 
 ---
 
-## ⚙️ Voraussetzungen
+## ⚙️ Requirements
 
-- **Linux Betriebssystem** (optimal: Debian-basierte Distribution wie Ubuntu)
-- **sudo** Rechte für die Installation von Paketen
-- Einer der unterstützten Paketmanager (`apt-get`, `yum`, `pacman`)
+- **Linux operating system** (ideally a Debian-based distribution like Ubuntu)
+- **sudo** privileges for installing packages
+- One of the supported package managers (`apt-get`, `yum`, `pacman`)
 
 ---
 
-## 🖥️ Unterstützte Distributionen
+## 🖥️ Supported distributions
 
 - ✅ Debian / Ubuntu
 
 ---
 
-## 📄 Lizenz
+## 📄 License
 
-Dieses Projekt ist unter der **MIT License** veröffentlicht – siehe [LICENSE](LICENSE)-Datei im Repository.
-
----
-
-## 🤝 Mitwirkung
-
-Deine Vorschläge und Verbesserungen sind willkommen! 
-
-Öffne gerne ein [Issue](https://github.com/gkochAT/system-info/issues) oder erstelle einen [Pull Request](https://github.com/gkochAT/system-info/pulls).
+This project is released under the **MIT License** – see the [LICENSE](LICENSE) file in the repository.
 
 ---
 
-## 📬 Kontakt & Support
+## 🤝 Get Involved
 
-Guenther Koch  
+Your suggestions and improvements are welcome!
+
+Feel free to open a [Issue](https://github.com/gkochAT/system-info/issues) or create one [Pull Request](https://github.com/gkochAT/system-info/pulls).
+
+---
+
+## 📬 Contact & Support
+
+Guenther Koch
 GitHub: [gkochAT](https://github.com/gkochAT) 
 
 ---
 
-🎉 **Viel Spaß mit system-info!** 🎉
+🎉 **Have fun with system info!** 🎉
 

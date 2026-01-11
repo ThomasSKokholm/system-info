@@ -1,21 +1,21 @@
 #!/bin/bash
 # system-info-install.sh
-# Dieses Skript überprüft die Abhängigkeiten, installiert das system-info Skript
-# nach /usr/local/bin/system-info und fragt am Ende, ob es direkt ausgeführt werden soll.
+# This script checks the dependencies, installs the system-info script
+# to /usr/local/bin/system-info and asks at the end if it should be executed directly.
 
-# Versionsinfo und Hinweis
+# Version information and notice
 echo "system-info-install v1.0"
-echo "Hinweis: Dieses Installationsskript ist für Debian-basierte Systeme optimiert."
+echo "Note: This installation script is optimized for Debian-based systems."
 
 TARGET="/usr/local/bin/system-info"
 
-# Funktion zur Überprüfung der Abhängigkeiten inkl. Installation fehlender Pakete
+# Function to check dependencies including installation of missing packages
 check_dependencies() {
     missing=()
-    # Alle Befehle werden jetzt als erforderlich betrachtet
+    # All commands are now considered required
     required=("dmidecode" "ip" "awk" "nproc" "lscpu" "smartctl" "lsblk" "mdadm" "zpool")
     
-    # Assoziatives Array zur Zuordnung von Befehlen zu Paketnamen (Beispiel für Debian/Ubuntu)
+    # Associative array for mapping commands to package names (example for Debian/Ubuntu)
     declare -A cmd_to_pkg
     cmd_to_pkg=(
         [dmidecode]="dmidecode"
@@ -29,20 +29,20 @@ check_dependencies() {
         [zpool]="zfsutils-linux"
     )
     
-    echo "Überprüfe Abhängigkeiten..."
+    echo "Checking dependencies..."
     for cmd in "${required[@]}"; do
         if ! command -v "$cmd" >/dev/null 2>&1; then
             missing+=("$cmd")
-            echo "Fehlende Abhängigkeit: $cmd (erforderlich)"
+            echo "Missing dependency: $cmd (required)"
         fi
     done
     
     if [ ${#missing[@]} -ne 0 ]; then
         echo ""
-        echo "Die folgenden erforderlichen Module fehlen: ${missing[*]}"
-        read -p "Möchten Sie diese Module automatisch installieren? (y/n): " answer
+        echo "The following required modules are missing: ${missing[*]}"
+        read -p "Do you want to install these modules automatically? (y/n): " answer
         if [[ "$answer" =~ ^[Yy]$ ]]; then
-            # Erstelle eine Liste der Paketnamen (ohne Duplikate)
+            # Create a list of package names (excluding duplicates)
             packages=()
             for cmd in "${missing[@]}"; do
                 pkg=${cmd_to_pkg[$cmd]}
@@ -50,8 +50,8 @@ check_dependencies() {
                     packages+=("$pkg")
                 fi
             done
-            echo "Die folgenden Pakete werden installiert: ${packages[*]}"
-            # Erkennen des Paketmanagers und Installation durchführen
+            echo "The following packages will be installed: ${packages[*]}"
+            # Detect the package manager and perform the installation
             if command -v apt-get >/dev/null 2>&1; then
                 sudo apt-get update && sudo apt-get install -y "${packages[@]}"
             elif command -v yum >/dev/null 2>&1; then
@@ -59,44 +59,44 @@ check_dependencies() {
             elif command -v pacman >/dev/null 2>&1; then
                 sudo pacman -S --noconfirm "${packages[@]}"
             else
-                echo "Kein unterstützter Paketmanager gefunden. Bitte installieren Sie die fehlenden Pakete manuell."
+                echo "No supported package manager found. Please install the missing packages manually."
                 exit 1
             fi
-            echo "Installation abgeschlossen. Überprüfe erneut die Abhängigkeiten..."
+            echo "Installation complete. Checking dependencies again..."
             check_dependencies
         else
-            echo "Bitte installieren Sie die fehlenden Module: ${missing[*]}"
+            echo "Please install the missing modules: ${missing[*]}"
             exit 1
         fi
     fi
 }
 
-# Abhängigkeiten prüfen
+# Check dependencies
 check_dependencies
 
-echo "Installiere system-info nach $TARGET ..."
+echo "Installing system-info to $TARGET ..."
 
-# Schreibe das eigentliche system-info Skript nach TARGET
+# Write the actual system-info script after TARGET
 cat << 'EOF' > "$TARGET"
 #!/bin/bash
 # system-info v1.5
-# Ein umfangreiches Systemdiagnose-Tool zur Ausgabe wichtiger Hardware- und Systeminformationen
-# Hinweis: Dieses Skript überprüft NICHT die Abhängigkeiten.
-# Alle Parameter gelten für system-info.
+# A comprehensive system diagnostic tool for outputting important hardware and system information
+# Note: This script does NOT check dependencies.
+# All parameters apply to system-info.
 
 # Versionsvariable
 version="v1.5"
 
 TARGET="/usr/local/bin/system-info"
 
-# Farben definieren
+# Define colors
 BOLD="\e[1m"
 CYAN="\e[36m"
 YELLOW="\e[33m"
 MAGENTA="\e[35m"
 RESET="\e[0m"
 
-# Optionen verarbeiten
+# Process options
 while [[ "$1" == --* ]]; do
     case "$1" in
         --nocolor)
@@ -113,28 +113,28 @@ while [[ "$1" == --* ]]; do
             ;;
         --uninstall)
             rm -f "$TARGET"
-            echo "✅ system-info wurde entfernt."
+            echo "✅ system info was removed."
             exit 0
             ;;
         --help)
-            echo "Verwendung: system-info [OPTIONEN]"
+            echo "Usage: system-info [OPTIONS]"
             echo ""
-            echo "Optionen:"
-            echo "  --version    Version anzeigen"
-            echo "  --uninstall  system-info entfernen"
-            echo "  --nocolor    Ausgabe ohne Farbcodierung"
-            echo "  --help       Diese Hilfe anzeigen"
+            echo "Options:"
+            echo " --version Display version"
+            echo " --uninstall Remove system info"
+            echo " --nocolor Display output without color coding"
+            echo " --help Display this help"
             exit 0
             ;;
         *)
-            echo "Unbekannte Option: $1"
-            echo "Verwenden Sie --help für weitere Informationen."
+            echo "Unknown option: $1"
+            echo "Use --help for more information."
             exit 1
             ;;
     esac
 done
 
-# Header mit Versionsangabe ausgeben
+# Output header with version information
 echo -e "${BOLD}${CYAN}System Info ${version}:${RESET}"
 echo "------------"
 
@@ -188,7 +188,7 @@ for disk in $(lsblk -dn -o NAME,TYPE | awk '/disk/{print $1}'); do
     SMART_OUTPUT=$(smartctl -H -d auto "$DEVICE" 2>/dev/null)
     STATUS=$(echo "$SMART_OUTPUT" | grep -Ei "overall-health|health status" | awk -F: '{print $2}' | xargs)
     if [[ -z "$STATUS" ]]; then
-        echo "  - $DEVICE: ❓ Kein Status erkannt"
+        echo "  - $DEVICE: ❓ No status detected"
         echo "DEBUG: $SMART_OUTPUT"
         continue
     fi
@@ -206,7 +206,7 @@ if grep -q "^md" /proc/mdstat; then
         echo "  - Software-RAID (mdadm): $RAID_NAME : $DETAIL"
     done
 else
-    echo "  - Kein Software-RAID (mdadm) erkannt"
+    echo "  - No software RAID (mdadm) detected
 fi
 
 if command -v zpool &>/dev/null; then
@@ -217,22 +217,22 @@ if command -v zpool &>/dev/null; then
             echo "  - ZFS: $STATUS"
         done
     else
-        echo "  - Kein ZFS-Pool gefunden"
+        echo " - No ZFS pool found"
     fi
 else
-    echo "  - zfsutils-linux nicht installiert"
+    echo " - zfsutils-linux not installed"
 fi
 EOF
 
-# Mache das system-info Skript ausführbar
+# Make the system-info script executable
 chmod +x "$TARGET"
-echo "Installation abgeschlossen. system-info ist nun unter $TARGET verfügbar."
+echo "Installation complete. system-info is now available at $TARGET."
 
-# Frage, ob system-info direkt ausgeführt werden soll
-read -p "Möchten Sie system-info jetzt ausführen? (y/n): " run_answer
+# Question: Should system-info be executed directly?
+read -p "Do you want to run system-info now? (y/n): " run_answer
 if [[ "$run_answer" =~ ^[Yy]$ ]]; then
-    echo "Starte system-info..."
+    echo "Start system-info..."
     "$TARGET"
 else
-    echo "Ausführung abgebrochen. Sie können system-info später über '$TARGET' starten."
+    echo "Execution aborted. You can start system-info later via '$TARGET'."
 fi
